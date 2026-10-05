@@ -1,5 +1,5 @@
-// Portfolio projects. Shown on the studio portfolio (/portfolio) and, filtered
-// by `owner`, on each member's portfolio (/portfolio/:id).
+// Portfolio projects, shown on the studio portfolio (/portfolio). `owner` is
+// the team member who made each one.
 //
 // - cover: optional image path (in /public). If omitted, a gradient placeholder
 //   is rendered using `accent`.
@@ -879,10 +879,6 @@ export const PROJECTS = [
     links: [{ label: { es: "Visitar sitio", en: "Visit site" }, url: "#" }],
   },
 ];
-
-export function getProjectsByOwner(id) {
-  return PROJECTS.filter((p) => p.owner === id);
-}
 
 // Curated selection shown full-width on the home page.
 const FEATURED_IDS = [

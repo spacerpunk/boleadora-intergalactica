@@ -149,44 +149,34 @@ export const STRINGS = {
     en: "HOVER THE PORTRAITS: EACH ONE HAS AN AI-GENERATED VERSION.",
   },
   "about.archive1": { es: "De dónde venimos:", en: "Where we come from:" },
-  "about.archive2": { es: "el archivo del equipo.", en: "the team's archive." },
-  "about.archiveCta": { es: "Ver el archivo ↗", en: "See the archive ↗" },
+  "about.archive2": { es: "el portfolio del equipo.", en: "the team's portfolio." },
+  "about.archiveCta": {
+    es: "Ver el portfolio general ↗",
+    en: "See the full portfolio ↗",
+  },
   "about.next1": { es: "La próxima campaña", en: "The next campaign" },
   "about.next2": { es: "podría ser la tuya.", en: "could be yours." },
   "about.nextCta": { es: "Hablemos ↗", en: "Let's talk ↗" },
 
   // --- Team card ---
   "team.portraitAlt": { es: "Retrato de {name}", en: "Portrait of {name}" },
+  "team.visit": {
+    es: "{name}: ver su trabajo en {site} (pestaña nueva)",
+    en: "{name}: see their work on {site} (new tab)",
+  },
   "team.human": { es: "HUMANO /", en: "HUMAN /" },
   "team.alter": { es: "ALTER EGO IA", en: "AI ALTER EGO" },
 
-  // --- Profile ---
-  "profile.back": { es: "← VOLVER AL EQUIPO", en: "← BACK TO THE TEAM" },
-  "profile.viewWork": { es: "Ver trabajos ↗", en: "See work ↗" },
-  "profile.contact": { es: "Contacto ↗", en: "Contact ↗" },
-  "profile.trayectoria": { es: "Trayectoria", en: "Experience" },
-  "profile.formacion": { es: "Formación", en: "Education" },
-  "profile.herramientas": { es: "Herramientas", en: "Tools" },
-  "profile.idiomas": { es: "Idiomas", en: "Languages" },
-
   // --- Portfolio ---
   "portfolio.docStudio": { es: "Archivo", en: "Archive" },
-  "portfolio.docMember": { es: "Trabajos de {name}", en: "{name}'s work" },
   "portfolio.kicker": { es: "[ ARCHIVO ]", en: "[ ARCHIVE ]" },
   "portfolio.kicker2": { es: "EL OFICIO DE ANTES.", en: "THE CRAFT BEFORE." },
-  "portfolio.memberTitle1": { es: "EL RUIDO", en: "THE WORK" },
-  "portfolio.memberTitle2": { es: "DE", en: "OF" },
   "portfolio.studioTitle1": { es: "EL OFICIO", en: "THE CRAFT" },
   "portfolio.studioTitle2": { es: "DE ANTES.", en: "BEFORE AI." },
-  "portfolio.memberText": {
-    es: "Una selección de proyectos de {name}.",
-    en: "A selection of projects by {name}.",
-  },
   "portfolio.studioText": {
     es: "Antes de la IA hubo rodajes, islas de edición y salas de mezcla. Este es el archivo de trabajos de quienes formamos Ruido de Mate: la base de todo lo que hacemos hoy.",
     en: "Before AI there were film sets, edit suites and mixing rooms. This is the archive of work by the people behind Ruido de Mate: the foundation of everything we do today.",
   },
-  "portfolio.backProfile": { es: "Volver al perfil ↗", en: "Back to profile ↗" },
   "portfolio.today": { es: "Lo que hacemos hoy ↗", en: "What we do today ↗" },
   "portfolio.projectsAria": { es: "Proyectos", en: "Projects" },
   "portfolio.filterAria": { es: "Filtrar por disciplina", en: "Filter by discipline" },

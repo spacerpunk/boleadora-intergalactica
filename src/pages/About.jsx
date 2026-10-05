@@ -58,22 +58,22 @@ export default function About() {
         </section>
         <div className="about-invite">
           <p>
-            {t("about.archive1")}
-            <br />
-            {t("about.archive2")}
-          </p>
-          <Link className="solid-button" to="/portfolio">
-            {t("about.archiveCta")}
-          </Link>
-        </div>
-        <div className="about-invite">
-          <p>
             {t("about.next1")}
             <br />
             {t("about.next2")}
           </p>
           <Link className="solid-button" to="/#contacto">
             {t("about.nextCta")}
+          </Link>
+        </div>
+        <div className="about-invite">
+          <p>
+            {t("about.archive1")}
+            <br />
+            {t("about.archive2")}
+          </p>
+          <Link className="solid-button" to="/portfolio">
+            {t("about.archiveCta")}
           </Link>
         </div>
       </main>

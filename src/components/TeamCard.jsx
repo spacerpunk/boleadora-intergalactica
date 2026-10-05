@@ -1,11 +1,18 @@
-import { Link } from "react-router-dom";
 import { useLanguage, L } from "../i18n/LanguageContext.jsx";
+// A team member: real portrait, AI alter ego on hover, and a link straight to
+// their personal page (Behance, IMDb, YouTube…) in a new tab.
 export default function TeamCard({ member }) {
   const { lang, t } = useLanguage();
   return (
-    <Link
+    <a
       className={`team-card team-card--${member.id}`}
-      to={`/profile/${member.id}`}
+      href={member.website.url}
+      target="_blank"
+      rel="noreferrer"
+      aria-label={t("team.visit", {
+        name: member.nombreCompleto,
+        site: member.website.label,
+      })}
     >
       <div className="team-card__media">
         <img
@@ -29,7 +36,8 @@ export default function TeamCard({ member }) {
         <span className="mono">{L(member.tagline, lang)}</span>
         <h3>{member.nombreCompleto}</h3>
         <p>{L(member.rol, lang)}</p>
+        <span className="team-card__site mono">{member.website.label} ↗</span>
       </div>
-    </Link>
+    </a>
   );
 }

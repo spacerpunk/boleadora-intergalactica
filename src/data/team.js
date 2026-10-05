@@ -1,4 +1,5 @@
-// Team data. Edit freely — the profile pages render entirely from this file.
+// Team data. Edit freely — the team cards on /nosotros render from this file.
+// `website` is each member's personal page: the card links straight to it.
 //
 // Translatable fields are written as { es, en }. Plain strings (names, tool
 // names, emails, URLs, pure date ranges) are the same in both languages and are
@@ -7,6 +8,7 @@
 export const TEAM = [
   {
     id: "benja",
+    website: { label: "Behance", url: "https://www.behance.net/Bennja" },
     nombre: "Benja",
     nombreCompleto: "Benja García",
     saludo: { es: "Hola, soy Benja", en: "Hi, I'm Benja" },
@@ -154,6 +156,7 @@ export const TEAM = [
 
   {
     id: "nico",
+    website: { label: "spacerpunk.github.io", url: "https://spacerpunk.github.io/" },
     nombre: "Nico",
     nombreCompleto: "Nicolás Requena",
     saludo: { es: "Hola, soy Nico", en: "Hi, I'm Nico" },
@@ -248,14 +251,11 @@ export const TEAM = [
       { es: "Español nativo", en: "Native Spanish" },
       { es: "Inglés avanzado", en: "Advanced English" },
     ],
-    portfolioLinks: [
-      { label: "Full Portfolio", url: "https://spacerpunk.github.io/home" },
-      { label: { es: "Música", en: "Music" }, url: "https://spacerpunk.bandcamp.com/" },
-    ],
   },
 
   {
     id: "palo",
+    website: { label: "YouTube", url: "https://www.youtube.com/@palomamollo" },
     nombre: "Palo",
     nombreCompleto: "Paloma Mollo",
     saludo: { es: "Hola, soy Palo", en: "Hi, I'm Palo" },
@@ -358,6 +358,7 @@ export const TEAM = [
 
   {
     id: "ceci",
+    website: { label: "IMDb", url: "https://www.imdb.com/es/name/nm14398099/" },
     nombre: "Ceci",
     nombreCompleto: "Cecilia Fagoaga",
     saludo: { es: "Hola, soy Ceci", en: "Hi, I'm Ceci" },
@@ -418,6 +419,7 @@ export const TEAM = [
 
   {
     id: "matias",
+    website: { label: "Portfolio", url: "https://matiascrochi.myportfolio.com/inicio" },
     nombre: "Matías",
     nombreCompleto: "Matías Crochi",
     saludo: { es: "Hola, soy Matías", en: "Hi, I'm Matías" },
@@ -533,15 +535,5 @@ export const TEAM = [
       { es: "Español nativo", en: "Native Spanish" },
       { es: "Inglés", en: "English" },
     ],
-    portfolioLinks: [
-      {
-        label: { es: "Portfolio completo", en: "Full portfolio" },
-        url: "https://matiascrochi.myportfolio.com/",
-      },
-    ],
   },
 ];
-
-export function getMember(id) {
-  return TEAM.find((m) => m.id === id) || null;
-}
