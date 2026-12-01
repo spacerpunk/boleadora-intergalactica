@@ -67,8 +67,8 @@ export const STRINGS = {
 
   // --- Home ---
   "home.docTitle": {
-    es: "Ruido de Mate — Publicidad con IA. Oficio de cine.",
-    en: "Ruido de Mate — AI advertising. Film craft.",
+    es: "Ruido de Mate — Publicidad con toque humano.",
+    en: "Ruido de Mate — Advertising with a human touch.",
   },
   "home.who": { es: "[ QUIÉNES SOMOS ]", en: "[ WHO WE ARE ]" },
   "home.fromSet": { es: "DEL SET A LA IA", en: "FROM THE SET TO AI" },
