@@ -25,7 +25,8 @@ React 18 + Vite + React Router. Sin backend. La rama del rediseño es `codex/ser
   - **03 UGC con agentes**: grilla de modelos sintéticos × acciones que arma el posteo en un teléfono.
 - `/nosotros`: equipo y retratos alternativos generados con IA. Se activan con hover, foco de teclado o un botón para dispositivos táctiles.
 - `/portfolio`: archivo de trabajos previos del equipo («el oficio de antes»), con filtros y fichas en modal. No está en el menú: se llega desde Nosotros.
-- `/profile/:id` y `/portfolio/:id`: perfiles y trabajos individuales.
+- `/profile/:id` y `/portfolio/:id`: redirigen a `/nosotros` y `/portfolio`.
+- `/RDM-DIVISION-SONIDO`: portfolio de la división de sonido (Cecilia, Nicolás y Matías): música, diseño sonoro, Foley y diálogos. Página independiente, sin menú del sitio, con el estilo gráfico de los presupuestos en PDF. El contenido está en `src/data/sonido.js` y los estilos en `src/sonido.css`; videos, audio e imágenes se cargan desde Drive, YouTube, Bandcamp y los portfolios personales.
 
 ## Contenido y componentes
 

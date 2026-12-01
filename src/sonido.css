@@ -1,0 +1,607 @@
+/* RDM — División Sonido. Sistema visual del presupuesto en PDF: papel crema,
+   tinta casi negra, azul, un asterisco naranja, Lato y DejaVu Sans Mono.
+   Todo cuelga de .snd para no mezclarse con el resto del sitio. */
+
+@font-face {
+  font-family: "RDM Mono";
+  src:
+    local("DejaVu Sans Mono"),
+    url("/fonts/DejaVuSansMono.ttf") format("truetype");
+  font-display: swap;
+}
+
+.snd {
+  --papel: #f5f0e7;
+  --tinta: #11141b;
+  --azul: #00649a;
+  --naranja: #e77924;
+  --regla: #d4cdc1;
+  --gris: #54595e;
+  --margen: clamp(20px, 7vw, 96px);
+  --barra: 64px;
+  --mono: "RDM Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace;
+  min-height: 100vh;
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: Lato, "Segoe UI", Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+}
+html:has(.snd) {
+  scroll-padding-top: 64px;
+  background: #f5f0e7;
+}
+.snd ::selection {
+  background: var(--naranja);
+  color: var(--tinta);
+}
+.snd :focus-visible {
+  outline: 2px solid var(--azul);
+  outline-offset: 4px;
+}
+.snd a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.snd-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Barra superior ---------- */
+.snd-barra {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: var(--barra);
+  padding: 0 var(--margen);
+  background: var(--tinta);
+  color: var(--papel);
+  font-family: var(--mono);
+  font-size: 13px;
+}
+.snd-barra nav {
+  display: flex;
+  gap: 28px;
+  text-transform: uppercase;
+}
+.snd-barra nav a {
+  padding: 10px 0;
+}
+.snd-barra :focus-visible {
+  outline-color: var(--naranja);
+}
+
+/* ---------- Asterisco ---------- */
+.snd-asterisco {
+  width: clamp(56px, 7vw, 96px);
+  aspect-ratio: 1;
+  stroke: var(--naranja);
+  stroke-width: 5.5;
+}
+.snd-asterisco-portada {
+  width: clamp(96px, 12vw, 132px);
+  stroke-width: 5;
+  animation: snd-giro 40s linear infinite;
+}
+@keyframes snd-giro {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.studio-app[data-motion="off"] .snd-asterisco-portada {
+  animation: none;
+}
+
+/* ---------- Portada ---------- */
+.snd-portada {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100svh - var(--barra));
+  padding: 48px var(--margen) 96px;
+  position: relative;
+  text-align: center;
+}
+.snd-portada h1 {
+  margin-top: 28px;
+  font-size: clamp(120px, 30vw, 340px);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+}
+.snd-parentesis {
+  margin-top: 12px;
+  font-family: var(--mono);
+  font-size: clamp(20px, 3.4vw, 38px);
+}
+.snd-sello {
+  margin-top: 44px;
+  color: var(--azul);
+  font-family: var(--mono);
+  font-size: clamp(16px, 2.2vw, 24px);
+}
+.snd-bajar {
+  position: absolute;
+  bottom: 28px;
+  color: var(--gris);
+  font-family: var(--mono);
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
+/* ---------- Hojas ---------- */
+.snd-hoja {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(64px, 8vw, 112px) var(--margen) 40px;
+}
+.snd-portada + .snd-hoja,
+.snd-hoja + .snd-hoja {
+  border-top: 1px solid var(--regla);
+}
+.snd-encabezado {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 24px;
+  margin-bottom: 56px;
+}
+.snd-encabezado > * {
+  grid-column: 1;
+}
+.snd-encabezado .snd-asterisco {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: start;
+  margin-top: 18px;
+}
+.snd-etiqueta {
+  color: var(--gris);
+  font-family: var(--mono);
+  font-size: 15px;
+}
+.snd-encabezado h2 {
+  margin-top: 28px;
+  font-size: clamp(48px, 8.4vw, 104px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+.snd-bajada {
+  margin-top: 16px;
+  color: var(--azul);
+  font-size: clamp(24px, 3.6vw, 40px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.snd-meta {
+  display: grid;
+  gap: 6px;
+  margin-top: 28px;
+  font-family: var(--mono);
+  font-size: 15px;
+}
+.snd-texto {
+  max-width: 62ch;
+  font-size: 20px;
+}
+.snd-subtitulo {
+  margin: 72px 0 28px;
+  padding-top: 28px;
+  border-top: 1px solid var(--regla);
+  font-size: clamp(28px, 3.4vw, 36px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.snd-encabezado + .snd-subtitulo {
+  margin-top: 0;
+}
+.snd-folio {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 88px;
+  padding-top: 24px;
+  border-top: 1px solid var(--regla);
+  color: var(--gris);
+  font-family: var(--mono);
+  font-size: 13px;
+}
+.snd-enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  margin-top: 28px;
+  color: var(--azul);
+  font-family: var(--mono);
+  font-size: 15px;
+}
+.snd-url {
+  color: var(--azul);
+  font-family: var(--mono);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.snd-mono {
+  font-family: var(--mono);
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+/* ---------- Tablas ---------- */
+.snd-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+.snd-tabla th {
+  padding: 0 0 14px;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 400;
+  text-align: left;
+  text-transform: uppercase;
+}
+.snd-tabla td {
+  padding: 24px 0;
+  border-top: 1px solid var(--regla);
+  vertical-align: baseline;
+}
+.snd-tabla tbody tr:last-child td {
+  border-bottom: 1px solid var(--regla);
+}
+.snd-tabla th + th,
+.snd-tabla td + td {
+  padding-left: 24px;
+}
+.snd-tabla th:last-child,
+.snd-tabla td:last-child {
+  text-align: right;
+}
+.snd-tabla small {
+  display: block;
+  color: var(--gris);
+  font-family: var(--mono);
+  font-size: 12px;
+}
+.snd-tabla-creditos td {
+  padding-block: 16px;
+}
+.snd-tabla-creditos td:first-child {
+  width: 48%;
+  font-weight: 700;
+}
+.snd-tabla-creditos td:last-child {
+  font-family: var(--mono);
+  font-size: 15px;
+  white-space: nowrap;
+}
+.snd-boton {
+  margin-top: 24px;
+  padding: 10px 0;
+  background: none;
+  color: var(--azul);
+  font-family: var(--mono);
+  font-size: 15px;
+}
+.snd-total {
+  margin-top: 56px;
+  padding-top: 28px;
+  border-top: 1px solid var(--regla);
+}
+.snd-cifra {
+  color: var(--azul);
+  font-size: clamp(72px, 11vw, 128px);
+  font-weight: 700;
+  line-height: 1.1;
+}
+.snd-total > p:last-child {
+  color: var(--gris);
+}
+
+/* ---------- Equipo ---------- */
+.snd-equipo {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.snd-equipo li {
+  display: grid;
+  grid-template-columns: clamp(48px, 9vw, 112px) minmax(0, 1fr);
+  padding: 40px 0 48px;
+  border-top: 1px solid var(--regla);
+}
+.snd-numero {
+  padding-top: 14px;
+  color: var(--naranja);
+  font-family: var(--mono);
+  font-size: 16px;
+}
+.snd-equipo h3 {
+  font-size: clamp(32px, 4.6vw, 52px);
+  font-weight: 700;
+  line-height: 1.15;
+}
+.snd-equipo p {
+  margin: 8px 0 16px;
+  font-size: clamp(20px, 2.4vw, 28px);
+}
+
+/* ---------- Video ---------- */
+.snd-grilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+  gap: 36px 24px;
+}
+.snd-grilla-tres {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+}
+.snd-video {
+  margin: 0;
+}
+.snd-marco {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--tinta);
+}
+.snd-marco iframe,
+.snd-marco button,
+.snd-marco img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.snd-marco iframe {
+  border: 0;
+}
+.snd-marco button {
+  padding: 0;
+  background: none;
+}
+.snd-marco img {
+  object-fit: cover;
+  opacity: 0.85;
+  transition: opacity 0.2s;
+}
+.snd-marco button:hover img {
+  opacity: 1;
+}
+.snd-play {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  background: var(--naranja);
+  color: var(--tinta);
+  font-size: 15px;
+}
+.snd-video figcaption {
+  display: grid;
+  gap: 4px;
+  padding-top: 14px;
+}
+.snd-video figcaption strong {
+  font-size: 20px;
+  line-height: 1.3;
+}
+.snd-video figcaption span {
+  color: var(--gris);
+  font-family: var(--mono);
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
+/* ---------- Música ---------- */
+.snd-reproductor {
+  max-width: 700px;
+  margin-bottom: 40px;
+}
+.snd-reproductor iframe {
+  display: block;
+  width: 100%;
+  height: 340px;
+  margin-bottom: 14px;
+  border: 1px solid var(--regla);
+  background: #fff;
+}
+.snd-discos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px 20px;
+}
+.snd-discos button {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  width: 100%;
+  height: 100%;
+  padding: 0 0 12px;
+  border-bottom: 3px solid transparent;
+  background: none;
+  font: inherit;
+  text-align: left;
+}
+.snd-discos button[aria-pressed="true"] {
+  border-bottom-color: var(--naranja);
+}
+.snd-discos img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  margin-bottom: 8px;
+  object-fit: cover;
+}
+.snd-discos strong {
+  line-height: 1.3;
+}
+.snd-discos button:hover strong {
+  color: var(--azul);
+}
+.snd-discos span {
+  color: var(--gris);
+  font-family: var(--mono);
+  font-size: 12px;
+  text-transform: uppercase;
+}
+.snd-lineas li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+  padding: 18px 0;
+  border-top: 1px solid var(--regla);
+}
+.snd-lineas li:last-child {
+  border-bottom: 1px solid var(--regla);
+}
+
+/* ---------- Doblaje y audiolibros ---------- */
+.snd-collage {
+  width: 100%;
+  height: auto;
+  margin-top: 28px;
+  background: var(--tinta);
+}
+.snd-titulos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 20px;
+  font-family: var(--mono);
+  font-size: 13px;
+  text-transform: uppercase;
+}
+.snd-titulos li:not(:last-child)::after {
+  content: "/";
+  margin-left: 20px;
+  color: var(--naranja);
+}
+.snd-muestra {
+  margin-top: 40px;
+}
+.snd-libros {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 32px 20px;
+  margin-top: 28px;
+}
+.snd-libros a {
+  display: grid;
+  gap: 10px;
+  font-size: 15px;
+  line-height: 1.35;
+}
+.snd-libros img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+/* ---------- Contacto ---------- */
+.snd-mail {
+  display: inline-block;
+  color: var(--azul);
+  font-family: var(--mono);
+  font-size: clamp(18px, 3.6vw, 40px);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+  .snd-discos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .snd-anio {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .snd {
+    font-size: 16px;
+  }
+  .snd-barra {
+    font-size: 12px;
+  }
+  .snd-marca {
+    display: none;
+  }
+  .snd-barra nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .snd-texto {
+    font-size: 18px;
+  }
+  /* El asterisco acompaña la etiqueta y el título usa todo el ancho. */
+  .snd-encabezado h2,
+  .snd-encabezado .snd-bajada,
+  .snd-encabezado .snd-meta {
+    grid-column: 1 / -1;
+  }
+  .snd-encabezado .snd-asterisco {
+    grid-row: 1;
+    width: 40px;
+    margin-top: 0;
+  }
+  .snd-etiqueta {
+    align-self: center;
+    font-size: 13px;
+  }
+  .snd-tabla th + th,
+  .snd-tabla td + td {
+    padding-left: 14px;
+  }
+  /* En el teléfono, la filmografía apila título, rol y año. */
+  .snd-tabla-creditos thead {
+    display: none;
+  }
+  .snd-tabla-creditos tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 12px;
+    padding: 16px 0;
+    border-top: 1px solid var(--regla);
+  }
+  .snd-tabla-creditos td,
+  .snd-tabla-creditos tbody tr:last-child td {
+    padding: 0;
+    border: 0;
+  }
+  .snd-tabla-creditos td:first-child {
+    grid-column: 1;
+    width: auto;
+  }
+  .snd-tabla-creditos td:nth-child(2) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    padding: 0;
+    color: var(--gris);
+  }
+  .snd-tabla-creditos td:last-child {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .snd-lineas li {
+    flex-wrap: wrap;
+    gap: 4px 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .snd-asterisco-portada {
+    animation: none;
+  }
+}

@@ -3,6 +3,7 @@ import ScrollToTop from "./components/ScrollToTop.jsx";
 import Home from "./pages/Home.jsx";
 import Portfolio from "./pages/Portfolio.jsx";
 import About from "./pages/About.jsx";
+import DivisionSonido from "./pages/DivisionSonido.jsx";
 import { MotionProvider } from "./components/MotionProvider.jsx";
 import { useLanguage } from "./i18n/LanguageContext.jsx";
 
@@ -20,6 +21,7 @@ export default function App() {
         <Route path="/profile/:id" element={<Navigate to="/nosotros" replace />} />
         <Route path="/portfolio" element={<Portfolio />} />
         <Route path="/portfolio/:id" element={<Navigate to="/portfolio" replace />} />
+        <Route path="/RDM-DIVISION-SONIDO" element={<DivisionSonido />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </MotionProvider>
