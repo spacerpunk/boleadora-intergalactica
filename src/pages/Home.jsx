@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar.jsx";
 import Footer from "../components/Footer.jsx";
 import ReelHero from "../components/ReelHero.jsx";
@@ -53,6 +54,15 @@ export default function Home() {
             onContact={setContact}
           />
         ))}
+        <section className="about-invite" aria-labelledby="sonido-heading">
+          <div>
+            <span className="mono orange">{t("home.soundKicker")}</span>
+            <h2 id="sonido-heading">{t("home.soundTitle")}</h2>
+          </div>
+          <Link className="solid-button" to="/RDM-DIVISION-SONIDO">
+            {t("home.soundCta")} <span>↗</span>
+          </Link>
+        </section>
         <section id="contacto" className="contact-section">
           <div className="section-kicker mono">
             <span>{t("home.nextCampaign")}</span>

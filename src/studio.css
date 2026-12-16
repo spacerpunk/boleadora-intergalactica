@@ -1343,7 +1343,12 @@ html {
   border-top: 1px solid var(--line);
   gap: 25px;
 }
-.about-invite p {
+.about-invite h2 {
+  margin-top: 15px;
+  font-weight: inherit;
+}
+.about-invite p,
+.about-invite h2 {
   font-size: clamp(28px, 4vw, 65px);
   line-height: 1.1;
   letter-spacing: -0.05em;
@@ -2201,7 +2206,8 @@ html {
     padding: 40px var(--gutter);
     gap: 25px;
   }
-  .about-invite p {
+  .about-invite p,
+  .about-invite h2 {
     font-size: 34px;
   }
   .portfolio-intro {

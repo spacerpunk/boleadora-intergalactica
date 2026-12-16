@@ -53,6 +53,12 @@ TEAM = {
         'motifs': 'an editing timeline with clip blocks, keyframe diamonds, a REC dot '
                   'with viewfinder corner marks, a small sparkle for AI',
     },
+    'nadina': {
+        'portrait': 'public/imgs/nadina-portrait.jpg', 'focus': (0.5, 0.5), 'zoom': 1,
+        'job': 'a video editor and motion grapher who edits ads and UGC',
+        'motifs': 'a phone with a vertical video and a play button, a motion path with '
+                  'keyframe diamonds, a pair of scissors, a film-strip frame',
+    },
 }
 
 KEEP = """This is a photo of a real person, {job}. Edit it into a modern, Gen Z

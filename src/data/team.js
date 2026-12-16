@@ -536,4 +536,100 @@ export const TEAM = [
       { es: "Inglés", en: "English" },
     ],
   },
+
+  {
+    id: "nadina",
+    website: { label: "Portfolio", url: "https://canva.link/97zh03k2sgl8l1m" },
+    nombre: "Nadina",
+    nombreCompleto: "Nadina Barello",
+    saludo: { es: "Hola, soy Nadina", en: "Hi, I'm Nadina" },
+    rol: {
+      es: "Editora de Video / Motion Grapher y Post-productora",
+      en: "Video Editor / Motion Grapher & Post-producer",
+    },
+    tagline: {
+      es: "Edición, Motion & UGC",
+      en: "Editing, Motion & UGC",
+    },
+    accent: "#d3c9f1",
+    portrait: "/imgs/nadina-portrait.jpg",
+    email: "nadibarello@gmail.com",
+    social: {
+      portfolio: "https://canva.link/97zh03k2sgl8l1m",
+      behance: "https://www.behance.net/nadibarello",
+      mail: "mailto:nadibarello@gmail.com",
+    },
+    bio: {
+      es: [
+        "Soy editora y motion grapher, con más de 15 años de experiencia en la edición y gestión de contenidos.",
+        "Trabajé con periodistas, creativos y equipos técnicos en contenido para web, TV y redes: de los formatos de noticias a los anuncios cortos en video. Lo mío es el cruce entre narrativa, ritmo visual y el lenguaje propio de cada plataforma.",
+        "Edité piezas para marcas como General Motors, P&G, SC Johnson, Tim Hortons y Sanofi, y también edito UGC para publicidad en redes.",
+        "Si querés charlar de un proyecto, escribime a nadibarello@gmail.com.",
+      ],
+      en: [
+        "I'm an editor and motion grapher with over 15 years of experience in content editing and management.",
+        "I've worked with journalists, creatives and technical teams on content for web, TV and social: from news formats to short-form video ads. My work lives where storytelling, visual rhythm and platform-native creativity meet.",
+        "I've edited pieces for brands like General Motors, P&G, SC Johnson, Tim Hortons and Sanofi, and I also edit UGC for social advertising.",
+        "If you'd like to talk about a project, write to me at nadibarello@gmail.com.",
+      ],
+    },
+    trayectoria: [
+      {
+        puesto: {
+          es: "Editora Creativa Freelance (UGC), TubeScience.",
+          en: "Freelance Creative Editor (UGC), TubeScience.",
+        },
+        periodo: { es: "(2023 - HOY)", en: "(2023 - PRESENT)" },
+      },
+      {
+        puesto: {
+          es: "Editora de Video y Motion Grapher, Monks.",
+          en: "Video Editor & Motion Grapher, Monks.",
+        },
+        periodo: { es: "(2022 - HOY)", en: "(2022 - PRESENT)" },
+      },
+      {
+        puesto: {
+          es: "Editora de Video y Motion Grapher, VideoLab TN (Todo Noticias).",
+          en: "Video Editor & Motion Grapher, VideoLab TN (Todo Noticias).",
+        },
+        periodo: "(2021 - 2022)",
+      },
+      {
+        puesto: {
+          es: "Contenido Creativo, Edición y Motion, América TV (Digital).",
+          en: "Creative Content, Editing & Motion, América TV (Digital).",
+        },
+        periodo: "(2019 - 2021)",
+      },
+      {
+        puesto: {
+          es: "Contenido Creativo, Edición y Motion, UNO.",
+          en: "Creative Content, Editing & Motion, UNO.",
+        },
+        periodo: "(2016 - 2019)",
+      },
+      {
+        puesto: {
+          es: "Editora de Video y Motion Grapher, Camilo Ad Hoc.",
+          en: "Video Editor & Motion Grapher, Camilo Ad Hoc.",
+        },
+        periodo: "(2009 - 2016)",
+      },
+    ],
+    estudios: {
+      izquierda: [
+        {
+          texto: {
+            es: "Licenciatura en Audiovisión, Universidad de Lanús.",
+            en: "Bachelor's in Audiovision, Universidad de Lanús.",
+          },
+          periodo: "(2003 - 2006)",
+        },
+      ],
+      derecha: [{ texto: "Design Bootcamp, School of Motion.", periodo: "" }],
+    },
+    herramientas: ["Premiere", "After Effects", "Photoshop", "Illustrator"],
+    idiomas: [],
+  },
 ];

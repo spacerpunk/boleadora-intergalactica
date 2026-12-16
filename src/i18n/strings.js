@@ -84,6 +84,12 @@ export const STRINGS = {
     en: "ONE NICHE: ADVERTISING. THREE PILLARS.",
   },
   "home.team": { es: "UN MISMO EQUIPO. ↓", en: "ONE TEAM. ↓" },
+  "home.soundKicker": { es: "[ DIVISIÓN SONIDO ]", en: "[ SOUND DIVISION ]" },
+  "home.soundTitle": {
+    es: "Música, diseño sonoro y foley.",
+    en: "Music, sound design and foley.",
+  },
+  "home.soundCta": { es: "Ir a División Sonido", en: "Go to the Sound Division" },
   "home.nextCampaign": {
     es: "[ TU PRÓXIMA CAMPAÑA EMPIEZA ACÁ ]",
     en: "[ YOUR NEXT CAMPAIGN STARTS HERE ]",
